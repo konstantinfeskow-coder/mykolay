@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1b32">
+<meta name="description" content="Теплі привітання зі святом Святого Миколая.">
+<title>Зі святом Святого Миколая!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#07172c,#173b5b 55%,#0b1b32);color:#fff8e9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:22px;position:relative;isolation:isolate;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-100px 0 0;z-index:-1;pointer-events:none;opacity:.7;background-image:radial-gradient(3px 3px at 18px 32px,#fff 98%,transparent),radial-gradient(2px 2px at 75px 110px,#fff 98%,transparent),radial-gradient(2px 2px at 145px 58px,#eaf6ff 98%,transparent),radial-gradient(3px 3px at 205px 170px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 260px 90px,#fff 98%,transparent);background-size:300px 220px;animation:snowfall 12s linear infinite}
+@keyframes snowfall{from{transform:translateY(0)}to{transform:translateY(220px)}}
+main{width:min(100%,900px);text-align:center;position:relative;z-index:1}
+.panel{color:#fff8e9}
+.text{padding:clamp(22px,5vw,44px)}
+
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.04;letter-spacing:-.035em;margin:0 auto 24px;max-width:760px;font-weight:700;color:#fff8e9;text-shadow:0 4px 18px #0006}
+h1::after{content:"";display:block;width:110px;height:3px;border-radius:99px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#c49a45,transparent)}
+.wish{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,3.6vw,2.05rem);font-weight:500;font-style:italic;line-height:1.48;letter-spacing:.005em;margin:0 auto;max-width:720px;color:#fff8e9;text-wrap:pretty;position:relative;padding:0 clamp(4px,3vw,28px)}
+.wish::before{content:"“";font-size:3.5rem;line-height:0;color:#d0a34d;vertical-align:-.42em;margin-right:5px}
+.wish::after{content:"”";font-size:3.5rem;line-height:0;color:#d0a34d;vertical-align:-.42em;margin-left:5px}
+.garland{height:54px;max-width:560px;margin:32px auto 0;position:relative;border-top:2px solid #b38b45;border-radius:50% 50% 0 0;transform:translateY(5px);background:radial-gradient(ellipse at 8% 12px,#ffe9a3 0 4px,transparent 5px),radial-gradient(ellipse at 24% 19px,#e65c5c 0 4px,transparent 5px),radial-gradient(ellipse at 40% 24px,#73b7a3 0 4px,transparent 5px),radial-gradient(ellipse at 56% 24px,#ffe9a3 0 4px,transparent 5px),radial-gradient(ellipse at 72% 19px,#e65c5c 0 4px,transparent 5px),radial-gradient(ellipse at 90% 12px,#73b7a3 0 4px,transparent 5px);background-repeat:no-repeat}
+.garland::after{content:"✦  ✧  ❄  ✧  ✦";position:absolute;top:22px;left:0;right:0;color:#bd9140;letter-spacing:.65em;font-size:1.05rem;text-align:center}
+@media(max-width:480px){.garland{margin-top:24px;height:45px}.garland::after{letter-spacing:.35em;font-size:.9rem}}
+
+.meadow{position:fixed;left:0;right:0;bottom:0;height:clamp(150px,27vh,260px);z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+.meadow.on{opacity:1}
+.meadow .hill{position:absolute;left:-10%;right:-10%;bottom:0;height:50%;background:linear-gradient(#a9c6e2,#7e9fc4);border-radius:50% 50% 0 0/14px 14px 0 0;box-shadow:inset 0 3px 10px #fff6}
+.meadow .drift{position:absolute;left:-10%;right:-10%;bottom:0;height:24%;background:linear-gradient(#eef6fd,#c4daee);border-radius:50% 50% 0 0/12px 12px 0 0;box-shadow:inset 0 3px 8px #fff;z-index:3}
+.meadow .fir{position:absolute;bottom:48%;opacity:.85}
+.meadow .tuft{position:absolute}
+.deer{position:absolute;bottom:calc(24% - 8px);left:0;width:clamp(150px,21vw,270px);z-index:2}
+.deer .flip{transform:scaleX(var(--face,1))}
+.deer svg{display:block;width:100%;height:auto;overflow:visible}
+.deer.run{animation:runR 20s linear 1s infinite both}
+.deer.run.left{animation-name:runL}
+@keyframes runR{0%{transform:translateX(-30vw)}45%{transform:translateX(112vw)}100%{transform:translateX(112vw)}}
+@keyframes runL{0%{transform:translateX(112vw)}45%{transform:translateX(-30vw)}100%{transform:translateX(-30vw)}}
+body.has-deer h1,body.has-deer .wish{text-shadow:0 2px 14px #000a}
+@media(prefers-reduced-motion:reduce){.deer.run{animation:none;transform:translateX(35vw)}}
+
+.shoot{position:fixed;left:0;top:0;width:150px;height:2px;border-radius:2px;z-index:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#cfe8ff 70%,#fff);transform-origin:100% 50%}
+.shoot::after{content:"";position:absolute;right:-2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #bfe0ff,0 0 18px 6px #7fb4ff66}
+
+.lights{position:fixed;top:0;left:0;right:0;height:90px;z-index:5;pointer-events:none}
+.lights svg{position:absolute;left:0;top:0;overflow:visible}
+.bulb{position:absolute;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:blink var(--d) ease-in-out var(--s) infinite}
+.bulb::before{content:"";position:absolute;left:50%;top:-4px;width:5px;height:5px;margin-left:-2.5px;background:#1b2535;border-radius:1px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25;box-shadow:0 0 3px 1px var(--c)}}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
+
+.skater{position:absolute;left:0;z-index:4;width:28px;animation:glideR var(--d) linear var(--dl) infinite}
+.skater.l{animation-name:glideL}
+.skater svg{display:block;width:100%;height:auto;overflow:visible;transform:scale(var(--sc));transform-origin:50% 100%}
+@keyframes glideR{from{transform:translateX(-12vw)}to{transform:translateX(112vw)}}
+@keyframes glideL{from{transform:translateX(112vw)}to{transform:translateX(-12vw)}}
+.meadow .drift.ice{background:linear-gradient(#d4eefb,#86bde3);box-shadow:inset 0 3px 0 #eef6fd,inset 0 10px 16px #ffffff66}
+.meadow .drift.ice::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(100deg,transparent 0 80px,#ffffff59 81px 83px,transparent 84px 210px),radial-gradient(ellipse at 30% 40%,#ffffff55,transparent 55%)}
+@media(prefers-reduced-motion:reduce){.skater{animation:none;left:calc(var(--x)*1%)}}
+
+.deer{transform-origin:50% 100%}
+.deer .bang{position:absolute;top:-4%;left:84%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff6dc;color:#c8383b;font:700 18px/26px Georgia,serif;text-align:center;box-shadow:0 0 10px #ffd45e99;transform:scale(0)}
+.deer .bang.show{animation:bangpop .3s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes bangpop{to{transform:scale(1)}}
+
+.share-row{display:flex;justify-content:center;margin-top:10px}
+.share{font:inherit;font-size:.88rem;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 16px;border-radius:99px;border:1px solid #fff8e940;background:transparent;color:#ecdcb4;cursor:pointer;opacity:0;animation:shareIn 1.2s ease 3s forwards;transition:opacity .2s,background .2s}
+.share svg{width:15px;height:15px;flex:none}
+.share:hover,.share:focus-visible{opacity:.95!important;background:#fff8e91a;outline:none}
+.share:focus-visible{box-shadow:0 0 0 2px #c49a45}
+@keyframes shareIn{to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.share{animation:none;opacity:.6}}
+
+.stats-badge{position:fixed;left:10px;top:10px;z-index:20;font:600 .82rem/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff8e9;background:#0b1b32e6;border:1px solid #c49a45;border-radius:12px;padding:8px 12px;box-shadow:0 4px 16px #0006;max-width:calc(100vw - 20px)}
+.stats-badge small{display:block;font-weight:400;opacity:.7;margin-top:2px}
+
+.skater{pointer-events:auto;cursor:pointer}
+.skater .tr{width:100%;transform-origin:50% 100%}
+.say{position:absolute;left:50%;bottom:calc(var(--sc)*44px);transform:translateX(-50%);background:#fff;color:#17324b;font:700 .72rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:10px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #0004;animation:sayIn .25s ease-out}
+.say::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:#fff}
+@keyframes sayIn{from{opacity:0;transform:translateX(-50%) translateY(4px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel">
+<div class="text">
+<h1>Зі святом Святого Миколая!</h1>
+<p class="wish" id="wish"></p>
+<div class="garland" aria-hidden="true"></div>
+<div class="share-row"><button class="share" id="share" type="button" aria-label="Поділитись привітанням"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg><span id="shareLabel">Поділитись</span></button></div>
+</div>
+</section>
+</main>
+<script>
+const wishes = ["Нехай Святий Миколай принесе в кожен дім мир, тепло й добрі новини.", "Зі святом Миколая! Нехай у серці живе віра в диво, а поруч будуть дорогі люди.", "Бажаю затишку, щирих усмішок і здійснення найзаповітніших мрій.", "Нехай цей день подарує спокій душі, світло в думках і радість у кожній миті.", "Хай Святий Миколай оберігає кожну родину та наповнює дім любов’ю й добром.", "Бажаю, щоб маленькі дива траплялися щодня, а великі мрії ставали реальністю.", "Нехай у житті буде більше теплих обіймів, добрих слів і щасливих моментів.", "Зі святом! Хай зимова казка принесе надію, мир і душевне тепло.", "Нехай доброта повертається сторицею, а кожен день починається з усмішки.", "Бажаю світла в оселі, гармонії в серці та радості в кожному дні.", "Хай Святий Миколай подарує натхнення, сили й чудовий настрій.", "Нехай поруч завжди будуть ті, з ким тепло навіть у найхолоднішу зиму.", "Бажаю щасливих несподіванок, щирих зустрічей і добрих звісток.", "Хай у домі панують любов, достаток і спокій.", "Нехай усі тривоги тануть, мов сніжинки на долоні, а надія міцніє.", "Зичу здоров’я, миру, добробуту та здійснення бажань.", "Хай сьогоднішнє свято нагадає: добро завжди має силу.", "Нехай кожен подарунок буде символом любові, а кожне слово — підтримкою.", "Бажаю, щоб у душі завжди світило сонце, навіть коли за вікном заметіль.", "Хай Миколай принесе найцінніше — мир, здоров’я та близьких поруч.", "Нехай день буде сповнений магії, тепла й приємних сюрпризів.", "Бажаю багато приводів для радості та жодного — для суму.", "Хай здійсниться те, про що тихенько мріється перед сном.", "Нехай добро зігріває цієї зими й упродовж усього року.", "Зі святом Миколая! Хай кожна мить буде дорогою, щирою та світлою.", "Бажаю домашнього затишку, ароматного чаю й добрих новин.", "Хай у серці буде спокій, у домі — тепло, а в житті — щаслива дорога.", "Нехай сьогодні з’явиться ще одна причина вірити в чудеса.", "Бажаю, щоб любов і турбота завжди знаходили шлях до кожного серця.", "Хай зимові дні приносять більше радості й менше суму.", "Нехай Святий Миколай благословить усіх, кого ми любимо.", "Бажаю міцного здоров’я, душевної рівноваги та світлих перспектив.", "Хай кожна добра справа повертається теплом і вдячністю.", "Нехай у житті буде більше казкових ранків і затишних вечорів.", "Бажаю відчувати підтримку, цінувати просте й радіти справжньому.", "Хай Миколай подарує надію тим, хто її потребує, і мир нашій Україні.", "Нехай усі дороги ведуть до щастя, а поруч крокують любов і добро.", "Бажаю, щоб цей день став початком чогось прекрасного.", "Хай у кожному куточку дому оселиться святковий настрій.", "Нехай добрі люди трапляються частіше, а труднощі минають швидше.", "Бажаю спокійних ночей, радісних ранків і щасливих днів.", "Хай у душі розквітає вдячність, а в серці живе ніжність.", "Нехай Святий Миколай здійснить бажання, які роблять світ добрішим.", "Бажаю тепла, яке не залежить від погоди, і радості, що не має причин зникати.", "Хай цей день наповнить вірою, любов’ю та натхненням.", "Нехай усі подарунки будуть приємними, а найкращий — мирне небо.", "Бажаю, щоб у житті завжди знаходилося місце для маленького дива.", "Хай щирі усмішки близьких стануть найкращою прикрасою свята.", "Нехай добро завжди йде поруч, а щастя знаходить навіть без запрошення.", "Бажаю сил для важливого, часу для рідних і радості для себе.", "Хай Миколай принесе добрі зміни й залишить у серці світлий слід.", "Нехай у домі буде затишно, за столом — смачно, а в душі — спокійно.", "Бажаю святкового настрою, теплих слів і щедрих обіймів.", "Хай кожна сніжинка нагадує про красу світу й нові можливості.", "Нехай сьогодні оточують любов, турбота й добрі побажання.", "Бажаю, щоб мрії не боялися ставати планами, а плани — здійсненням.", "Хай Святий Миколай подарує впевненість у завтрашньому дні.", "Нехай зима буде світлою, серце — відкритим, а думки — добрими.", "Бажаю щедрості долі та безлічі щасливих приводів.", "Хай у кожній справі допомагає натхнення, а в кожному рішенні — мудрість.", "Нехай цей день принесе добру звістку, на яку давно чекається.", "Бажаю, щоб любов у житті була тихою, надійною й безмежною.", "Хай у домі звучить сміх, а за вікном кружляє казкова зима.", "Нехай Миколай принесе не лише подарунки, а й надію.", "Бажаю миру в країні, спокою в родині та тепла в кожному серці.", "Хай навіть звичайний день стане особливим завдяки добрій людині поруч.", "Нехай усе хороше примножується, а все зайве відступає.", "Бажаю світлих думок, щирих почуттів і незабутніх митей.", "Хай свято подарує відчуття, що попереду багато прекрасного.", "Нехай добро стане звичкою, а щастя — щоденним гостем.", "Бажаю, щоб у серці завжди вистачало місця для мрій і любові.", "Хай Миколай принесе тепло тим, хто далеко, і збере близьких разом.", "Нехай усі добрі побажання сьогодні знайдуть дорогу до кожного серця.", "Бажаю затишних вечорів, щасливих новин і ясного майбутнього.", "Хай цей зимовий день буде ніжним, добрим і по-справжньому чарівним.", "Нехай у житті буде більше «дякую», «люблю» та «я поруч».", "Бажаю, щоб кожен новий день додавав сил і віри в себе.", "Хай Святий Миколай охороняє життєву дорогу і дарує благословення.", "Нехай усі добрі наміри здійснюються, а серце не втрачає надії.", "Бажаю щасливих моментів, які хочеться зберегти назавжди.", "Хай сьогоднішня казка залишиться надовго.", "Нехай у руках буде достаток, у думках — ясність, а в серці — любов.", "Бажаю добрих людей, вірних друзів і родинного тепла.", "Хай свято подарує натхнення творити добро й ділитися радістю.", "Нехай у кожному дні знайдеться щось, за що хочеться подякувати.", "Бажаю, щоб мрії були сміливими, а кроки до них — впевненими.", "Хай зимова ніч принесе спокій, а ранок — нову надію.", "Нехай Миколай подарує найкраще саме тоді, коли це найбільше потрібно.", "Бажаю, щоб у житті завжди перемагали світло й доброта.", "Хай кожен дотик, слово й погляд сьогодні зігрівають душу.", "Нехай свято наповнить дім ароматом радості та щасливими спогадами.", "Бажаю гармонії, терпіння, любові й сили для всіх добрих задумів.", "Хай поруч будуть люди, які вірять і підтримують без умов.", "Нехай Миколай принесе в життя трохи магії та багато щастя.", "Бажаю м’якого снігу за вікном і щирого тепла в кожній розмові.", "Хай кожна добра мить сьогодні стане світлим спогадом завтра.", "Нехай у домі завжди буде місце для радості й гостинності.", "Бажаю легких рішень, вдалих починань і приємних відкриттів.", "Хай Святий Миколай подарує спокій, якого так потребує душа.", "Нехай любов зігріває, дружба підтримує, а надія веде вперед."];
+const selected = Math.floor(Math.random() * wishes.length);
+document.getElementById('wish').textContent = wishes[selected];
+
+// ---- Олень: з'являється приблизно у кожного 10-го відвідувача (шанс 1 з 10) ----
+// Для перевірки: ?deer=1 (один олень: пасеться, помічає людину, тікає), ?deer=herd (табун: 2 дорослі + 2–3 малих, спокійно пасеться, не тікає), ?deer=0 (без оленя); ?rink=1 (ковзанка), ?rink=0 (без ковзанки). Олень і ковзанка разом не показуються.
+(function(){
+  const q=new URLSearchParams(location.search), force=q.get('deer'), forceRink=q.get('rink');
+  // Лічильники запусків на цьому пристрої (початкова фаза випадкова, далі суворо по колу)
+  function counter(key,mod){
+    try{
+      let n=parseInt(localStorage.getItem(key),10);
+      if(isNaN(n)) n=Math.floor(Math.random()*mod);
+      n++; localStorage.setItem(key,n); return n;
+    }catch(e){return 1+Math.floor(Math.random()*mod);}
+  }
+  // Ковзанка: кожен 2-й запуск
+  let rink=(counter('stn_launch',2)%2===0);
+  if(forceRink==='0') rink=false; else if(forceRink) rink=true;
+  // Олень: кожен 5-й запуск серед тих, де немає ковзанки (разом з ковзанкою ніколи не буває)
+  let deer=false;
+  if(!rink) deer=(counter('stn_nr',5)%5===0);
+  if(force==='0') deer=false; else if(force){deer=true;rink=false;}
+  const withDeer=deer, withRink=rink;
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const BROWN='#7b5336', DARK='#5a3d2b', HOOF='#2a1c15';
+  const rot=(vals,dur,extra)=>'<animateTransform attributeName="transform" type="rotate" values="'+vals+'" dur="'+dur+'" repeatCount="indefinite" '+(extra||'')+'/>';
+  const fr=(x)=>'-38 '+x+' 78;34 '+x+' 78;-38 '+x+' 78';
+  const hd=(x)=>'34 '+x+' 78;-38 '+x+' 78;34 '+x+' 78';
+  const stag=Math.random()<0.5;
+  const spots=[[70,52],[84,48],[98,50],[112,49],[126,53],[78,62],[92,60],[106,61],[120,63],[134,60],[86,72],[104,72]]
+    .map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.7" fill="#f1e4cc" opacity=".7"/>').join('');
+  const antlersSVG='<g fill="none" stroke="#d9c6a3" stroke-width="2.2" stroke-linecap="round"><path d="M182 9 Q177 -4 183 -16"/><path d="M179.5 0 L172 -6"/><path d="M180 -8 L173 -16"/><path d="M183 -16 L190 -19"/><path d="M182 -11 L189 -10"/></g>';
+  const spotsYoung=[[66,50],[80,46],[94,48],[108,47],[122,51],[74,60],[88,58],[102,59],[116,61],[130,58],[82,70],[100,70],[58,58],[138,56]]
+    .map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" fill="#f6ead3" opacity=".95"/>').join('');
+  const kt='0;.10;.25;.30;.35;.40;.45;.60;.72;.85;1';
+  const ks=Array(10).fill('.4 0 .2 1').join(';');
+  // mode: 'graze' (пасеться), 'alert' (помітив, голова піднята), 'run' (біжить)
+  function deerSVG(mode,o){
+    o=o||{};
+    const B=o.young?'#98693f':BROWN, D=o.young?'#6e4b33':DARK, off=(o.off===undefined?3:o.off).toFixed(1), sp=o.young?spotsYoung:spots, ant=o.stag?antlersSVG:'';
+    const run=mode==='run', alertP=mode==='alert', graze=mode==='graze', walk=mode==='walk';
+    const AM=walk?16:38, AN=walk?14:34;
+    const fr=(x)=>'-'+AM+' '+x+' 78;'+AN+' '+x+' 78;-'+AM+' '+x+' 78', hd=(x)=>AN+' '+x+' 78;-'+AM+' '+x+' 78;'+AN+' '+x+' 78';
+    const leg=(x,fill,vals,begin)=>'<g>'+((run||walk)?rot(vals,walk?'1s':'.46s','begin="'+begin+'"'):'')+
+      '<path d="M'+(x-4)+' 78 L'+(x+4)+' 78 L'+(x+2.6)+' 117 L'+(x-2.6)+' 117Z" fill="'+fill+'"/>'+
+      '<rect x="'+(x-3.2)+'" y="115" width="6.4" height="5" rx="2" fill="'+HOOF+'"/></g>';
+    const neckVals=run?'8 136 56;16 136 56;8 136 56':'-6 136 56;-6 136 56;86 136 56;82 136 56;87 136 56;82 136 56;86 136 56;86 136 56;-4 136 56;-4 136 56;-6 136 56';
+    const neckAnim=run?rot(neckVals,'.46s'):(graze?rot(neckVals,'13s','begin="-'+off+'s" calcMode="spline" keyTimes="'+kt+'" keySplines="'+ks+'"'):'');
+    const neckAttr=alertP?' transform="rotate(-8 136 56)"':(walk?' transform="rotate(5 136 56)"':'');
+    const headVals='0 182 14;0 182 14;-50 182 14;-50 182 14;-50 182 14;-50 182 14;-50 182 14;-50 182 14;0 182 14;0 182 14;0 182 14';
+    const headAnim=graze?rot(headVals,'13s','begin="-'+off+'s" calcMode="spline" keyTimes="'+kt+'" keySplines="'+ks+'"'):'';
+    const bob=run?'<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".46s" repeatCount="indefinite"/>':(walk?'<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0" dur=".5s" repeatCount="indefinite"/>':'');
+    const tuft=graze?'<g transform="translate(190 121)" stroke="#6f9a58" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M0 0 C-1 -8 -3 -12 -6 -16"/><path d="M0 0 C0 -9 1 -14 2 -19"/><path d="M0 0 C1 -7 4 -11 8 -14"/><path d="M0 0 C-2 -5 -6 -8 -10 -9"/></g>':'';
+    return '<svg viewBox="0 -24 230 148" aria-hidden="true">'+
+      '<ellipse cx="105" cy="121" rx="62" ry="4" fill="#0a1932" opacity=".3"/>'+
+      '<g>'+bob+
+        leg(128,D,fr(128),'-.08s')+leg(74,D,hd(74),'-.08s')+
+        '<g>'+rot('0 50 54;0 50 54;-14 50 54;0 50 54;0 50 54','4.7s','keyTimes="0;.8;.86;.92;1"')+'<path d="M49 54 Q43 58 46 67 Q52 63 52 56Z" fill="#f3ead8"/></g>'+
+        '<ellipse cx="100" cy="64" rx="52" ry="22" fill="'+B+'"/>'+
+        '<ellipse cx="100" cy="78" rx="40" ry="6" fill="#e3d2b6" opacity=".55"/>'+
+        '<ellipse cx="55" cy="62" rx="6" ry="9" fill="#efe3cf"/>'+sp+
+        leg(140,B,fr(140),'0s')+leg(62,B,hd(62),'0s')+
+        tuft+
+        '<g'+neckAttr+'>'+neckAnim+
+          '<polygon points="128,46 177,9 186,17 144,66" fill="'+B+'"/>'+
+          '<g>'+headAnim+
+            ant+
+            '<g>'+rot('0 181 12;0 181 12;-16 181 12;0 181 12;0 181 12','3.9s','keyTimes="0;.7;.76;.82;1"')+'<ellipse cx="179" cy="9" rx="3.2" ry="8" transform="rotate(-35 179 9)" fill="'+D+'"/></g>'+
+            '<ellipse cx="190" cy="19" rx="15" ry="7.2" transform="rotate(25 190 19)" fill="'+B+'"/>'+
+            '<ellipse cx="185" cy="10" rx="3.2" ry="8" transform="rotate(-20 185 10)" fill="#6a452d"/>'+
+            '<ellipse cx="202.5" cy="25" rx="3.2" ry="2.8" fill="'+HOOF+'"/>'+
+            '<circle cx="195" cy="17" r="1.7" fill="#1a110c"/><circle cx="195.5" cy="16.4" r=".5" fill="#fff"/>'+
+          '</g>'+
+        '</g>'+
+      '</g></svg>';
+  }
+  const tuftSVG=(c)=>'<svg width="22" height="22" viewBox="-12 -20 24 22"><g stroke="'+c+'" stroke-width="2" fill="none" stroke-linecap="round"><path d="M0 0 C-1 -8 -3 -12 -6 -16"/><path d="M0 0 C0 -9 1 -14 2 -19"/><path d="M0 0 C1 -7 4 -11 8 -14"/><path d="M0 0 C-2 -5 -6 -8 -10 -9"/></g></svg>';
+  const fir='<svg width="28" height="48" viewBox="0 0 28 48"><polygon points="14,0 22,14 17,14 25,28 18,28 28,44 0,44 10,28 3,28 11,14 6,14" fill="#23475f"/></svg>';
+
+
+  // ---- Ковзанка: замерзла річка на всю нижню частину, діти їздять уздовж усього екрана ----
+  const skaterSVG=(coat,hat,scarf)=>
+    '<svg viewBox="-12 -33 24 36" aria-hidden="true"><g>'+
+    '<animateTransform attributeName="transform" type="rotate" values="-5 0 0;5 0 0;-5 0 0" dur="1.3s" repeatCount="indefinite"/>'+
+    '<path d="M-5.5 1.2H-0.6M0.6 1.2H5.5" stroke="#e6f0fa" stroke-width="1.4" stroke-linecap="round"/>'+
+    '<path d="M-2.6 0V-8M2.6 0V-8" stroke="#2b3a55" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M-5 -17L-11 -12.5M5 -17L11 -13.5" stroke="'+coat+'" stroke-width="2.8" stroke-linecap="round"/>'+
+    '<circle cx="-11.2" cy="-12.3" r="1.7" fill="'+scarf+'"/><circle cx="11.2" cy="-13.3" r="1.7" fill="'+scarf+'"/>'+
+    '<path d="M-6 -8H6L5 -19H-5Z" fill="'+coat+'"/>'+
+    '<rect x="-5.4" y="-20.4" width="10.8" height="3" rx="1.4" fill="'+scarf+'"/>'+
+    '<circle cx="0" cy="-24.2" r="4.6" fill="#f1cfa7"/>'+
+    '<path d="M-5 -25A5 5 0 0 1 5 -25Z" fill="'+hat+'"/>'+
+    '<circle cx="0" cy="-30.2" r="1.9" fill="#fff"/>'+
+    '<circle cx="-1.7" cy="-24" r=".6" fill="#2a1c15"/><circle cx="1.7" cy="-24" r=".6" fill="#2a1c15"/>'+
+    '</g></svg>';
+  const KIDS=[['#e0474c','#f4f1e8','#ffd45e'],['#3f7fd6','#e0474c','#f4f1e8'],['#f0b92e','#3f7fd6','#e0474c'],['#43a47a','#ffd45e','#f4f1e8'],['#b564c9','#f4f1e8','#ffd45e'],['#e8813a','#3f7fd6','#f4f1e8']];
+  function skaters(){
+    let out='';
+    for(let i=0;i<9;i++){
+      const k=KIDS[i%KIDS.length], b=R(2,17), sc=1.45-b/17*0.55, d=R(14,26), dir=i%3===0?-1:1;
+      out+='<div class="skater'+(dir===-1?' l':'')+'" style="bottom:'+b.toFixed(1)+'%;z-index:'+(4+Math.round(17-b))+';--sc:'+sc.toFixed(2)+';--d:'+d.toFixed(1)+'s;--dl:-'+R(0,d).toFixed(1)+'s;--x:'+R(5,95).toFixed(0)+'"><div class="tr">'+skaterSVG(k[0],k[1],k[2])+'</div></div>';
+    }
+    return out;
+  }
+
+  const scene=document.createElement('div');
+  scene.className='meadow';
+  scene.setAttribute('aria-hidden','true');
+  let html='<div class="hill"></div>';
+  for(let i=0;i<7;i++){const sc=R(.6,1.1);html+='<div class="fir" style="left:'+R(2,96).toFixed(1)+'%;transform:scale('+sc.toFixed(2)+');transform-origin:bottom">'+fir+'</div>';}
+  // Склад: один олень або табун (2 дорослі + 2 чи 3 малих = 4–5 оленів)
+  let herd=false;
+  if(withDeer){ herd=(force==='herd')?true:(force?false:Math.random()<0.5); }
+  let actors=[];
+  if(withDeer){
+    let list;
+    if(!herd){
+      list=[{young:false,stag:Math.random()<0.5,leader:true,k:1,dy:0,slot:0}];
+    }else{
+      const ny=Math.random()<0.5?2:3;
+      list=[{young:false,stag:true,k:1},{young:false,stag:Math.random()<0.35,k:1}];
+      for(let i=0;i<ny;i++) list.push({young:true,stag:false,k:.7});
+      for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+      list.forEach((a,i)=>{a.slot=i;a.dy=-Math.round(R(0,9));a.leader=false;});
+      list.find(a=>!a.young).leader=true;
+    }
+    list.forEach(a=>{a.o={young:a.young,stag:a.stag,off:R(0,12)};});
+    actors=list.slice().sort((p,q)=>p.dy-q.dy);   // далі (вище по схилу) малюємо першими
+  }
+  actors.forEach(a=>{html+='<div class="deer" style="'+(herd?(a.young?'width:calc(clamp(105px,21vw,270px)*.62);':'width:clamp(105px,21vw,270px);'):(a.young?'width:calc(clamp(150px,21vw,270px)*.62);':''))+'"><div class="flip"></div>'+(a.leader?'<div class="bang">!</div>':'')+'</div>';});
+  let drift='';
+  if(!withRink){for(let i=0;i<18;i++){drift+='<div class="tuft" style="left:'+R(1,97).toFixed(1)+'%;bottom:'+R(8,70).toFixed(0)+'%;transform:scale('+R(.7,1.3).toFixed(2)+')">'+tuftSVG(i%3?'#6f9a58':'#b9a867')+'</div>';}}
+  html+='<div class="drift'+(withRink?' ice':'')+'">'+drift+'</div>';
+  if(withRink) html+=skaters();
+  scene.innerHTML=html;
+  document.body.appendChild(scene);
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)scene.querySelectorAll('svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations());
+  document.body.classList.add('has-deer');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>scene.classList.add('on')));
+
+  // ---- Витівки дітей на льоду: падають і встають, крутяться, стрибають, вигукують; дотик до дитини змушує її стрибнути ----
+  if(withRink&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
+    const kids=[...scene.querySelectorAll('.skater')];
+    const CHEER=['Ура!','Гей-гей!','Класно!','З Миколаєм!','Ху-хух!','Лечу!','Гоп!'];
+    const OOPS=['Ой!','Ай!','Бух!'];
+    const WOW=['Ух ти!','Дивіться, обертаюсь!','Ось так!'];
+    const rnd=a=>a[Math.floor(Math.random()*a.length)];
+    const scOf=k=>parseFloat(k.style.getPropertyValue('--sc'))||1;
+    function say(k,text,ms){
+      const b=document.createElement('div'); b.className='say'; b.textContent=text; k.appendChild(b);
+      const z=k.style.zIndex; k.style.zIndex=300;
+      setTimeout(()=>{b.remove();k.style.zIndex=z;},ms);
+    }
+    function play(k,frames,dur){
+      k.dataset.busy='1';
+      const a=k.querySelector('.tr').animate(frames,{duration:dur,easing:'ease-in-out'});
+      a.onfinish=a.oncancel=()=>{delete k.dataset.busy;};
+    }
+    function jump(k){
+      const h=-16*scOf(k);
+      play(k,[{transform:'translateY(0) scaleY(1)'},{transform:'translateY(0) scaleY(.88)',offset:.15},{transform:'translateY('+h+'px) scaleY(1.06)',offset:.5},{transform:'translateY(0) scaleY(.9)',offset:.85},{transform:'translateY(0) scaleY(1)'}],650);
+    }
+    function spin(k){
+      const h=-12*scOf(k), up='translateY('+h+'px) ';
+      play(k,[{transform:'translateY(0) scaleX(1)'},{transform:up+'scaleX(.1)',offset:.15},{transform:up+'scaleX(-1)',offset:.3},{transform:up+'scaleX(.1)',offset:.45},{transform:up+'scaleX(1)',offset:.6},{transform:up+'scaleX(.1)',offset:.75},{transform:'translateY(0) scaleX(-1)',offset:.9},{transform:'translateY(0) scaleX(1)'}],1300);
+    }
+    function fall(k){
+      const d=k.classList.contains('l')?-1:1, r=v=>'rotate('+(v*d)+'deg)';
+      play(k,[{transform:r(0)},{transform:r(-14),offset:.12},{transform:r(8),offset:.22},{transform:r(92)+' translateY(2px)',offset:.4},{transform:r(92)+' translateY(2px)',offset:.72},{transform:r(40),offset:.84},{transform:r(-6),offset:.93},{transform:r(0)}],2800);
+      say(k,rnd(OOPS),1500);
+    }
+    const onScreen=k=>{const r=k.getBoundingClientRect();return r.left>30&&r.right<innerWidth-30;};
+    function trick(){
+      const free=kids.filter(k=>!k.dataset.busy&&onScreen(k));
+      if(!free.length) return;
+      const k=rnd(free), r=Math.random();
+      if(r<0.30){ spin(k); say(k,rnd(WOW),1500); }
+      else if(r<0.55){ jump(k); say(k,rnd(CHEER),1300); }
+      else if(r<0.80){ fall(k); }
+      else { say(k,rnd(CHEER),1500); }
+    }
+    kids.forEach(k=>k.addEventListener('click',()=>{ if(k.dataset.busy)return; jump(k); say(k,rnd(CHEER),1300); }));
+    (function loop(){
+      setTimeout(()=>{ if(!document.hidden) trick(); loop(); },3000+Math.random()*3500);
+    })();
+  }
+
+  // ---- Сценка: пасуться -> помічають людину -> тікають у бік голови -> вертаються через увесь екран -> тікають вдалину ----
+  if(actors.length){
+    const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const Wd=()=>innerWidth, Hs=()=>scene.clientHeight;
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    const T=(x,y)=>'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    let face=Math.random()<0.5?1:-1;
+    [...scene.querySelectorAll('.deer')].forEach((el,i)=>{const a=actors[i];a.el=el;a.flip=el.querySelector('.flip');a.bang=el.querySelector('.bang');a.w=el.offsetWidth;});
+    const setFace=(a,f)=>{a.el.style.setProperty('--face',f);if(a.bang)a.bang.style.left=f===1?'84%':'16%';};
+    const n=actors.length, adultW=Math.max(...actors.map(a=>a.w));
+    const spacing=n>1?Math.min(adultW*0.66,(Wd()*0.86-adultW)/(n-1)):0;
+    const span=spacing*(n-1);
+    const Lx=n>1?R(0.06*Wd(),Math.max(0.06*Wd(),Wd()*0.94-span-adultW)):R(0.15,0.6)*Wd();
+    actors.forEach(a=>{
+      a.x=n>1?Lx+a.slot*spacing:Lx;
+      setFace(a,face);
+      a.el.style.transform=T(a.x,a.dy);
+      a.flip.innerHTML=deerSVG('graze',a.o);
+    });
+    const lead=actors.find(a=>a.leader);
+    if(reduce){ scene.querySelectorAll('.deer svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations()); }
+    else if(herd){
+      // ---- Табун не тікає: спокійно пасеться, час від часу піднімає голови й міняє місце ----
+      actors.forEach(a=>setFace(a,Math.random()<0.5?1:-1));
+      const clampX=(a,x)=>Math.max(0.04*Wd(),Math.min(x,0.96*Wd()-a.w));
+      const pick=k=>{const f=actors.filter(a=>!a.busy&&a.el.isConnected);for(let i=f.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f[i],f[j]]=[f[j],f[i]];}return f.slice(0,k);};
+      const graze=a=>{a.flip.innerHTML=deerSVG('graze',Object.assign({},a.o,{off:0}));};
+      async function lookUp(a){                                   // піднімає голову й дивиться навколо
+        a.busy=true;
+        await wait(R(0,500));
+        a.flip.innerHTML=deerSVG('alert',a.o);
+        await wait(R(1400,3200));
+        graze(a); a.busy=false;
+      }
+      function target(a){                                          // нове місце, не впритул до інших
+        let x=a.x;
+        for(let i=0;i<10;i++){
+          x=clampX(a,a.x+R(-0.35,0.35)*Wd());
+          if(Math.abs(x-a.x)>0.08*Wd()&&actors.every(b=>b===a||Math.abs((b.tx!==undefined?b.tx:b.x)-x)>Math.min(a.w,b.w)*0.55)) break;
+        }
+        return x;
+      }
+      async function moveTo(a,x){                                  // повільно йде на нове місце й пасеться далі
+        a.busy=true; a.tx=x;
+        await wait(R(0,700));
+        setFace(a,x>a.x?1:-1);
+        a.flip.innerHTML=deerSVG('walk',a.o);
+        const dur=Math.max(1600,Math.abs(x-a.x)/(Wd()*(a.young?0.035:0.045))*1000);
+        const an=a.el.animate([{transform:T(a.x,a.dy)},{transform:T(x,a.dy)}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+        await an.finished;
+        a.x=x; a.tx=undefined; a.el.style.transform=T(x,a.dy); an.cancel();
+        graze(a); a.busy=false;
+      }
+      (async function(){
+        await wait(3500);
+        for(;;){
+          if(document.hidden){ await wait(1000); continue; }
+          const r=Math.random();
+          if(r<0.55){                                              // голову піднімають один чи кілька
+            pick(Math.random()<0.6?1:(Math.random()<0.7?2:3)).forEach(lookUp);
+          }else if(r<0.88){                                        // один чи двоє міняють місце
+            pick(Math.random()<0.7?1:2).forEach(a=>moveTo(a,target(a)));
+          }else{                                                   // група переходить разом
+            const shift=(Math.random()<0.5?-1:1)*R(0.12,0.28)*Wd();
+            pick(Math.min(n,Math.random()<0.5?3:n)).forEach(a=>moveTo(a,clampX(a,a.x+shift)));
+          }
+          await wait(R(3500,8500));
+        }
+      })();
+    }
+    else (async function(){
+      async function runAway(a){
+        await wait(a===lead?0:(a.young?R(180,420):R(40,170)));
+        a.flip.innerHTML=deerSVG('run',a.o);                       // 3) біжить туди, куди дивиться голова
+        const f0=face, xOut=f0===1?Wd()+60:-a.w-60;
+        const d1=Math.max(900,Math.abs(xOut-a.x)/(Wd()*0.55)*1000)*(a.young?1.1:1);
+        await a.el.animate([{transform:T(a.x,a.dy)},{transform:T(xOut,a.dy)}],{duration:d1,easing:'cubic-bezier(.5,0,.8,.7)',fill:'forwards'}).finished;
+        await wait(450+(a.young?R(250,600):R(0,200)));             // 4) вертається з того ж боку через увесь екран
+        const fr=-f0;
+        setFace(a,fr);
+        let xEnd=(fr===-1?Wd()*0.1:Wd()*0.88-a.w*0.3)+(n>1?R(-0.07,0.07)*Wd():0);
+        xEnd=Math.max(0.03*Wd(),Math.min(xEnd,0.97*Wd()-a.w));
+        const dyEnd=-(0.26*Hs());                                  // ...і тікає вдалину: угору, меншає й зникає
+        const kf=[], N=16;
+        for(let i=0;i<=N;i++){
+          const t=i/N, x=xOut+(xEnd-xOut)*t, y=a.dy+dyEnd*Math.pow(t,2.2), sc=1-(1-0.22)*Math.pow(t,1.6);
+          kf.push({transform:T(x,y)+' scale('+sc.toFixed(3)+')',opacity:t<0.8?1:Math.max(0,1-(t-0.8)/0.2),offset:t});
+        }
+        await a.el.animate(kf,{duration:5600*(a.young?1.08:1)+R(0,300),easing:'cubic-bezier(.2,.4,.5,1)',fill:'forwards'}).finished;
+        a.el.remove();
+      }
+      await wait(3200);                                            // 1) пасуться
+      await Promise.all(actors.map(async a=>{                      // 2) помітили людину
+        await wait(a===lead?0:(a.young?R(120,320):R(40,160)));
+        a.flip.innerHTML=deerSVG('alert',a.o);
+        if(a.bang)a.bang.classList.add('show');
+        a.el.animate([{transform:T(a.x,a.dy)},{transform:T(a.x,a.dy-14*a.k)},{transform:T(a.x,a.dy)}],{duration:340,easing:'ease-out'});
+      }));
+      await wait(700);
+      if(lead&&lead.bang)lead.bang.classList.remove('show');
+      await Promise.all(actors.map(runAway));
+    })();
+  }
+})();
+
+// ---- Падаюча зірка: приблизно у кожного 3-го відвідувача (шанс 1 з 3), незалежно від оленя ----
+// Для перевірки: ?star=1 (показати), ?star=0 (вимкнути). Можна разом: ?deer=1&star=1
+(function(){
+  const q=new URLSearchParams(location.search), force=q.get('star');
+  let show=Math.random()<1/3;
+  if(force==='0') show=false; else if(force) show=true;
+  if(!show) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function launch(){
+    if(document.hidden){setTimeout(launch,3000);return;}
+    const W=innerWidth,H=innerHeight;
+    const len=Math.max(90,Math.min(170,W*0.14));
+    const el=document.createElement('div');
+    el.className='shoot';
+    el.style.width=len+'px';
+    document.body.appendChild(el);
+    const dir=Math.random()<0.5?1:-1;           // 1 = летить праворуч-вниз, -1 = ліворуч-вниз
+    const ang=R(22,38);
+    const x0=dir===1?R(0.05,0.55)*W:R(0.45,0.95)*W;
+    const y0=R(0.04,0.28)*H;
+    const dist=Math.min(W,H)*R(0.45,0.7);
+    const dx=dir*dist*Math.cos(ang*Math.PI/180), dy=dist*Math.sin(ang*Math.PI/180);
+    const rot=dir===1?ang:180-ang;
+    const base='translate('+x0+'px,'+y0+'px) rotate('+rot+'deg)';
+    const end='translate('+(x0+dx)+'px,'+(y0+dy)+'px) rotate('+rot+'deg)';
+    const a=el.animate([
+      {transform:base,opacity:0},
+      {transform:base,opacity:1,offset:.12},
+      {transform:end,opacity:0}
+    ],{duration:R(900,1300),easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
+    a.onfinish=()=>el.remove();
+    setTimeout(launch,R(6000,12000));
+  }
+  setTimeout(launch,1500);
+})();
+
+// ---- Гірлянда з мигаючими лампами: після 18:00 за місцевим часом (до 6:00) ----
+// Для перевірки: ?lights=1 (показати), ?lights=0 (вимкнути)
+(function(){
+  const q=new URLSearchParams(location.search), f=q.get('lights'), h=new Date().getHours();
+  let on=(h>=18||h<6);
+  if(f==='0') on=false; else if(f) on=true;
+  if(!on) return;
+  const box=document.createElement('div');
+  box.className='lights'; box.setAttribute('aria-hidden','true');
+  document.body.appendChild(box);
+  const COL=['#ff5a5a','#ffd45e','#5fd6a6','#6aaeff','#ff8ad8'];
+  function build(){
+    const W=innerWidth, n=Math.max(3,Math.round(W/170)), w=W/n, sag=Math.min(34,w*.2), k=5;
+    let d='M0 -2', bulbs='', c=0;
+    for(let i=0;i<n;i++){
+      const x0=i*w, cx=x0+w/2, x1=x0+w;
+      d+=' Q'+cx+' '+(2*sag-2)+' '+x1+' -2';
+      for(let j=0;j<k;j++){
+        const t=(j+.5)/k, u=1-t;
+        const x=u*u*x0+2*u*t*cx+t*t*x1, y=u*u*-2+2*u*t*(2*sag-2)+t*t*-2;
+        const col=COL[c++%COL.length];
+        bulbs+='<span class="bulb" style="left:'+x.toFixed(1)+'px;top:'+(y+1).toFixed(1)+'px;--c:'+col+';--d:'+(0.9+Math.random()*1.4).toFixed(2)+'s;--s:-'+(Math.random()*2).toFixed(2)+'s"></span>';
+      }
+    }
+    box.innerHTML='<svg width="'+W+'" height="'+(2*sag)+'"><path d="'+d+'" fill="none" stroke="#3b5068" stroke-width="2"/></svg>'+bulbs;
+  }
+  build();
+  let tm; addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(build,200);});
+})();
+
+// ---- Кнопка «Поділитись» (ненав'язлива, з'являється через 3 с) ----
+(function(){
+  const btn=document.getElementById('share'), label=document.getElementById('shareLabel');
+  if(!btn) return;
+  const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'';
+  let timer;
+  function flash(t){label.textContent=t;clearTimeout(timer);timer=setTimeout(()=>{label.textContent='Поділитись';},2200);}
+  async function copy(text){
+    try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+    try{
+      const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
+      const ok=document.execCommand('copy');ta.remove();return ok;
+    }catch(e){return false;}
+  }
+  btn.addEventListener('click',async()=>{
+    const text=document.getElementById('wish').textContent, title='Зі святом Святого Миколая!';
+    if(navigator.share){
+      try{await navigator.share(url?{title,text,url}:{title,text});return;}
+      catch(e){if(e&&e.name==='AbortError')return;}
+    }
+    const ok=await copy(text+(url?'\n'+url:''));
+    flash(ok?'Скопійовано ✓':'Не вдалося скопіювати');
+  });
+})();
+
+// ---- Лічильник відвідувачів (анонімний, без cookies) ----
+// Скільки людей було: відкрийте свою сторінку з ?stats=1 (угорі зліва з'явиться плашка з числами).
+// Такий візит не рахується, і на цьому пристрої власні візити більше не рахуються.
+// Числа накопичуються: якщо лічильник на сервері колись скинеться, у цьому браузері збережені значення додаються до нових.
+// ?stats=0 вмикає облік власних візитів назад. Один пристрій рахується не частіше, ніж раз на 30 хвилин.
+// Лічильник працює лише на справжньому сайті в інтернеті (не при відкритті файлу з комп'ютера).
+(function(){
+  const API='https://abacus.jasoncameron.dev', NS='stn2026-14280c0c', K_OPEN='opens', K_DEV='devices';
+  if(!/^https?:$/.test(location.protocol)) return;
+  const q=new URLSearchParams(location.search);
+  const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;};
+  const call=(path,ok404)=>fetch(API+path,{cache:'no-store'}).then(r=>{
+    if(r.status===404&&ok404)return 0;
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.json().then(d=>Number(d.value));
+  });
+  if(q.get('stats')==='0') st('stn_owner',null);
+  if(q.get('stats')==='1'){ st('stn_owner','1'); showStats(); return; }
+  if(st('stn_owner')) return;
+  if(['deer','rink','star','lights','stats'].some(k=>q.has(k))) return;   // тестові запуски не рахуємо
+  // Додатковий постійний облік за весь період (необов'язково): вставте код сайту з goatcounter.com, наприклад 'mykolay'.
+  const GC_CODE='';
+  if(GC_CODE){
+    const sc=document.createElement('script');
+    sc.async=true; sc.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count'; sc.src='https://gc.zgo.at/count.js';
+    document.head.appendChild(sc);
+  }
+  const now=Date.now(), last=parseInt(st('stn_last'),10)||0;
+  if(now-last>30*60*1000){ st('stn_last',String(now)); call('/hit/'+NS+'/'+K_OPEN).catch(()=>{}); }
+  if(!st('stn_seen')){ st('stn_seen','1'); call('/hit/'+NS+'/'+K_DEV).catch(()=>{}); }
+  function showStats(){
+    const box=document.createElement('div');
+    box.className='stats-badge'; box.setAttribute('role','status');
+    box.textContent='Рахую…'; document.body.appendChild(box);
+    let prev=null, ttl='';
+    // Резервна копія: якщо безкоштовний лічильник на сервері колись скинеться, збережені в цьому браузері числа додаються до нових.
+    function accumulate(v){
+      let snap; try{snap=JSON.parse(st('stn_snap'));}catch(e){}
+      if(!snap||!snap.b||!snap.l) snap={b:[0,0],l:[0,0]};
+      for(let i=0;i<2;i++){ if(v[i]<snap.l[i]) snap.b[i]+=snap.l[i]; snap.l[i]=v[i]; }
+      st('stn_snap',JSON.stringify(snap));
+      return snap.b;
+    }
+    function refresh(){
+      Promise.all([call('/get/'+NS+'/'+K_OPEN,true),call('/get/'+NS+'/'+K_DEV,true)]).then(v=>{
+        const base=accumulate(v), tot=[v[0]+base[0],v[1]+base[1]];
+        const f=n=>n.toLocaleString('uk-UA');
+        const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+        const lost=(base[0]||base[1])?'<small>Лічильник на сервері скидався, до чисел додано збережене: +'+f(base[0])+' / +'+f(base[1])+'</small>':'';
+        box.innerHTML='Відкрито разів: <b>'+f(tot[0])+'</b><br>Різних пристроїв: <b>'+f(tot[1])+'</b>'+lost+'<small>Оновлюється само кожні 15 с · '+t+'</small>'+ttl;
+        prev=v;
+      }).catch(()=>{ if(!prev) box.textContent='Не вдалося отримати числа. Спробуйте пізніше.'; });
+    }
+    refresh();
+    // Скільки ще збережеться лічильник на сервері (якщо сервіс це повідомляє)
+    fetch(API+'/info/'+NS+'/'+K_OPEN,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+      if(d&&(d.expires_str||d.expires_in)) ttl='<small>Зберігається на сервері ще: '+(d.expires_str||Math.round(d.expires_in/86400)+' дн.')+'</small>';
+    }).catch(()=>{});
+    setInterval(()=>{ if(!document.hidden) refresh(); },15000);
+  }
+})();
+</script>
+</body>
+</html>
